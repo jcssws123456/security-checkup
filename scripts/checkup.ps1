@@ -6,10 +6,8 @@
 $ErrorActionPreference = 'SilentlyContinue'
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}
 
-# 输出目录：优先用传入的 -OutDir；否则 D:\hermes存储\security（存在则用），否则 %USERPROFILE%\security-checkup
-if (-not $OutDir) {
-    $OutDir = if (Test-Path 'D:\hermes存储') { 'D:\hermes存储\security' } else { Join-Path $env:USERPROFILE 'security-checkup' }
-}
+# 输出目录：优先用 -OutDir；否则 %USERPROFILE%\security-checkup
+if (-not $OutDir) { $OutDir = Join-Path $env:USERPROFILE 'security-checkup' }
 $Root    = $OutDir
 $SnapDir = Join-Path $Root 'snapshots'
 $RepDir  = Join-Path $Root 'reports'
