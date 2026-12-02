@@ -1,0 +1,6 @@
+# 巡检产物（本地产物，不要提交）
+reports/
+snapshots/
+*.zip
+_test/
+_verify/

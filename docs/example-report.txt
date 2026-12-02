@@ -1,0 +1,31 @@
+SECURITY CHECKUP  2026-01-01 10:00
+======================================================================
+
+FINDINGS (HIGH=2 MED=1 LOW=1)
+  [HIGH] port 22 (sshd) exposed on all interfaces
+         :::22, 0.0.0.0:22 pid=1234
+  [HIGH] credential-scraping extension: Some Login State Extractor
+         Chrome abcdefghijklmnopabcdefghijklmnop
+  [MED] SSH running with password auth
+         service=Running/Automatic passwordauth=yes(default)
+  [LOW] sensitive dir changed in last 7d: C:\Users\<you>\.ssh
+         known_hosts 2026-01-01 09:12:33
+
+LISTENING PORTS: 135/svchost, 445/System, 3425/my-gateway, 22/sshd
+SCHEDULED TASKS (non-MS): OneDrive Standalone Update Task[Ready]
+SSHD: Running/Automatic  PasswordAuthentication=yes(default)
+AV: Defender:RTP=False/AV=False ; 3rdAV:HipsDaemon
+FIREWALL (third-party inbound on Any profile): 1
+  - SSH | TCP/22
+NPM GLOBAL: @anthropic-ai/claude-code@1.0.0
+EXTENSIONS: 3
+  - Chrome:abcdefghijklmnopabcdefghijklmnop:Some Login State Extractor
+  - Chrome:ponmlkjihgfedcbaponmlkjihgfedcba:Useful Tool
+  - Edge:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:Another Tool
+SENSITIVE DIRS:
+  - C:\Users\<you>\.ssh | newest=known_hosts | 2026-01-01
+  - C:\Users\<you>\.openclaw | newest=openclaw.json | 2025-12-31
+HERMES CRON: 0
+PS HISTORY risky cmds: 1
+
+SNAPSHOT: %USERPROFILE%\security-checkup\snapshots\2026-01-01_100000.json
